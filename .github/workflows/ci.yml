@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse addon and test Lua
+        run: |
+          npx --yes luaparse BlacklistForever.lua > /dev/null
+          npx --yes luaparse tests/blacklist-smoke.lua > /dev/null
+      - name: Run mocked Forever smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test_output=$(npx --yes --package fengari-node-cli fengari tests/blacklist-smoke.lua 2>&1)
+          printf '%s\n' "$test_output"
+          grep -qx 'Blacklist Forever smoke tests passed' <<< "$test_output"

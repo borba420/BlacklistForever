@@ -1,0 +1,10 @@
+package-as: BlacklistForever
+manual-changelog: CHANGELOG.md
+ignore:
+  - .github
+  - .gitignore
+  - tests
+  - tools
+  - artwork
+  - output
+  - RELEASE.md

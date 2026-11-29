@@ -1,0 +1,11 @@
+*.zip
+*.rar
+.release/
+output/
+.omx/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store
+.vscode/

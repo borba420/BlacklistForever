@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify version and Lua syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^## Version: *//p' BlacklistForever.toc | tr -d '\r')
+          test "${GITHUB_REF_NAME}" = "v${version}"
+          npx --yes luaparse BlacklistForever.lua > /dev/null
+          npx --yes luaparse tests/blacklist-smoke.lua > /dev/null
+      - name: Run mocked Forever smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          test_output=$(npx --yes --package fengari-node-cli fengari tests/blacklist-smoke.lua 2>&1)
+          printf '%s\n' "$test_output"
+          grep -qx 'Blacklist Forever smoke tests passed' <<< "$test_output"
+      - name: Package and publish release
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -g forever -p ${{ vars.CURSEFORGE_PROJECT_ID || '0' }}
+        env:
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
