@@ -1,4 +1,4 @@
-# Blacklist Forever artwork
+# Blacklisted: Forever artwork
 
 `blacklist-ledger.png` is the original transparent artwork generated with the built-in image generation tool. The addon uses `Media/Emblem.tga`, a 256 x 256, uncompressed, 32-bit BGRA texture with alpha and top-left origin. No image-generation API key or runtime library is required.
 

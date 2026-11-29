@@ -1,4 +1,4 @@
-# Blacklist Forever
+# Blacklisted: Forever
 
 [Download the latest release](https://github.com/borba420/BlacklistForever/releases/latest) · [Report an issue](https://github.com/borba420/BlacklistForever/issues) · [Release and CurseForge setup](RELEASE.md)
 
@@ -12,13 +12,13 @@ Development previews of the main window, chat, alerts, and empty state were revi
 
 ## Install
 
-Copy the **BlacklistForever** folder into `_classic_beta_/Interface/AddOns/` (or your Forever client's `Interface/AddOns/` directory). The resulting path must be `Interface/AddOns/BlacklistForever/BlacklistForever.toc`. Enable **Blacklist Forever** in the AddOns menu, then log in or reload.
+Copy the **BlacklistForever** folder into `_classic_beta_/Interface/AddOns/` (or your Forever client's `Interface/AddOns/` directory). The resulting path must be `Interface/AddOns/BlacklistForever/BlacklistForever.toc`. Enable **Blacklisted: Forever** in the AddOns menu, then log in or reload.
 
 Open with `/blacklist` or `/blf`. Drag the window by its background to move it; its position is remembered. Escape closes the main window.
 
 The minimap book button opens/closes the window with left-click; right-click opens your saved blacklist. Drag it around the minimap to move it. `/blf minimap hide` hides it, `/blf minimap show` restores it, and `/blf minimap` toggles it. Its visibility and position are saved.
 
-When Leatrix Plus (or another addon) supplies LibDataBroker and LibDBIcon, Blacklist Forever registers a standard `BlacklistForever` launcher, allowing Leatrix's minimap button collector to manage it. Optional load ordering lets Leatrix load first. No additional library installation is required: without these shared libraries, a native minimap button is used. A later library load replaces that fallback. The fallback stops repositioning itself when a collector reparents it. In Leatrix's combined-button mode, look for the book icon in its button bag rather than on the minimap edge.
+When Leatrix Plus (or another addon) supplies LibDataBroker and LibDBIcon, Blacklisted: Forever registers a standard `BlacklistForever` launcher, allowing Leatrix's minimap button collector to manage it. Optional load ordering lets Leatrix load first. No additional library installation is required: without these shared libraries, a native minimap button is used. A later library load replaces that fallback. The fallback stops repositioning itself when a collector reparents it. In Leatrix's combined-button mode, look for the book icon in its button bag rather than on the minimap edge.
 
 ## Use
 

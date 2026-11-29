@@ -32,7 +32,7 @@ jobs:
           set -euo pipefail
           test_output=$(npx --yes --package fengari-node-cli fengari tests/blacklist-smoke.lua 2>&1)
           printf '%s\n' "$test_output"
-          grep -qx 'Blacklist Forever smoke tests passed' <<< "$test_output"
+          grep -qx 'Blacklisted: Forever smoke tests passed' <<< "$test_output"
       - name: Package and publish release
         uses: BigWigsMods/packager@v2
         with:

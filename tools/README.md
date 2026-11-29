@@ -1,4 +1,4 @@
-# Blacklist Forever development previews
+# Blacklisted: Forever development previews
 
 Run from PowerShell on Windows:
 

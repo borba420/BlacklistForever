@@ -1,8 +1,9 @@
 ## Interface: 16001
-## Title: Blacklist Forever
+## Title: Blacklisted: Forever
 ## Notes: Personal blacklist, recent group members, and chat history for WoW Forever.
 ## Author: VirusLike1
-## Version: 0.4.1
+## Version: 0.4.2
+## X-Curse-Project-ID: 1838938
 ## IconTexture: Interface\AddOns\BlacklistForever\Media\Emblem
 ## AllowLoadGameType: camelot
 ## SavedVariables: BlacklistForeverDB

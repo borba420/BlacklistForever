@@ -49,7 +49,7 @@ end
 
 local function key(name) return name and string.lower(name) end
 local function printMessage(message)
-    if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cffff9955[Blacklist Forever]|r " .. message) end
+    if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cffff9955[Blacklisted: Forever]|r " .. message) end
 end
 
 local function unitName(unit)
@@ -70,7 +70,7 @@ local function namesFromSet(set)
 end
 
 local function warning(entry)
-    return "[Blacklist Forever] " .. entry.name .. " is blacklisted: " .. entry.reason
+    return "[Blacklisted: Forever] " .. entry.name .. " is blacklisted: " .. entry.reason
 end
 
 local function queueAlert(name)
@@ -260,7 +260,7 @@ local function buildUI()
     local removeArmed, clearArmed = false, false
     window = panel("BlacklistForeverWindow", 960, 610)
     artwork(window, 58, 22, -9)
-    local title = label(window, "BLACKLIST  |cfff4b66aFOREVER|r", 94, -22)
+    local title = label(window, "BLACKLISTED:  |cfff4b66aFOREVER|r", 94, -22)
     title:SetFontObject("GameFontNormalLarge"); title:SetTextColor(0.93, 0.95, 1)
     local subtitle = label(window, "A personal ledger of the company you keep.", 94, -48)
     subtitle:SetTextColor(0.60, 0.67, 0.77)
@@ -640,7 +640,7 @@ local function toggleWindow(mouseButton)
 end
 
 local function minimapTooltip(tooltip)
-    tooltip:AddLine("Blacklist Forever", 1, 0.72, 0.42)
+    tooltip:AddLine("Blacklisted: Forever", 1, 0.72, 0.42)
     tooltip:AddLine("Left-click: open / close", 1, 1, 1)
     tooltip:AddLine("Right-click: saved blacklist", 1, 1, 1)
     tooltip:AddLine("Drag to move. /blf minimap hide to hide.", 0.65, 0.72, 0.81)
@@ -664,7 +664,7 @@ local function createMinimapButton()
     local icons = LibStub and LibStub("LibDBIcon-1.0", true)
     if ldb and icons then
         brokerObject = brokerObject or ldb:NewDataObject("BlacklistForever", {
-            type = "launcher", text = "Blacklist Forever",
+            type = "launcher", text = "Blacklisted: Forever",
             icon = EMBLEM,
             OnClick = function(_, mouseButton) toggleWindow(mouseButton) end,
             OnTooltipShow = minimapTooltip,

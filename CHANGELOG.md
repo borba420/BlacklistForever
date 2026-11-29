@@ -1,4 +1,10 @@
-# Blacklist Forever 0.4.1
+# Blacklisted: Forever 0.4.2
+
+- Rename visible addon branding to match the CurseForge project.
+- Set CurseForge project ID to 1838938.
+- Keep the BlacklistForever folder, slash commands, and saved-variable identity to preserve existing installs and histories.
+
+# Blacklisted: Forever 0.4.1
 
 First standalone GitHub release for World of Warcraft: Forever (interface 16001).
 

@@ -448,4 +448,4 @@ assert(loadfile("BlacklistForever.lua"))("BlacklistForever", reloadMigrated)
 reloadMigrated.Init()
 assert(#reloadMigrated.ChatLines("whisper", "Ada-Oak") == 2,
     "structured history survives another reload without duplicate migration")
-print("Blacklist Forever smoke tests passed")
+print("Blacklisted: Forever smoke tests passed")
